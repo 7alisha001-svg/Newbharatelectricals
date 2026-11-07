@@ -60,12 +60,14 @@ export default function GenericCategoryPage() {
   };
 
   // Filter products by category name or matching subcategory
-  const categoryProducts = products.filter(p => 
-    (p.category === currentCategory.name && 
-      !(currentCategory.name === 'Power Solutions' && (p.category?.toLowerCase() === 'inverters' || p.category?.toLowerCase() === '3-phase inverters')))
-    ) || 
-    isProductInParentCategory(p.category || '', categorySlug || '')
-  );
+  const categoryProducts = products.filter((p) => {
+    return (
+      (p.category === currentCategory.name &&
+        !(currentCategory.name === 'Power Solutions' &&
+          (p.category?.toLowerCase() === 'inverters' ||
+            p.category?.toLowerCase() === '3-phase inverters')))
+    ) || isProductInParentCategory(p.category || '', categorySlug || '');
+  });
 
   const title = currentCategory.name;
   const bgImage = currentCategory.image_url || 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=2500&auto=format&fit=crop';
